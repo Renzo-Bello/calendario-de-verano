@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario de Verano ☀️</title>
+  <meta name="description" content="Nuestro verano, día por día.">
+  <meta name="theme-color" content="#ffd9c7">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Siempre carga la versión más nueva de los archivos (sin caché) -->
+  <script>
+    window.VERSION = Date.now();
+    document.write('<link rel="stylesheet" href="estilos.css?v=' + VERSION + '">');
+  </script>
+</head>
+<body>
+
+  <!-- 🔒 Candado: el contenido está cifrado y solo se abre con la clave -->
+  <div class="candado" id="candado">
+    <form class="candado__caja" id="candadoForm" autocomplete="off">
+      <div class="candado__icono" aria-hidden="true">🔒</div>
+      <p class="candado__titulo">Calendario de Verano</p>
+      <p class="candado__texto">Este calendario es solo para una persona 💛<br>Escribe la clave para entrar</p>
+      <label class="oculto-visual" for="candadoClave">Clave</label>
+      <input class="candado__input" id="candadoClave" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="la clave secreta" required>
+      <button class="candado__boton" id="candadoBoton" type="submit">Abrir ✨</button>
+      <p class="candado__error" id="candadoError" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- 💌 Sobre de bienvenida -->
+  <div class="sobre" id="sobre">
+    <div class="sobre__inicio">
+      <button class="sobre__boton" id="sobreBoton" type="button" aria-label="Abrir la carta">
+        <span class="sobre__atras"></span>
+        <span class="sobre__carta">
+          <span class="sobre__carta-para" id="cartaParaMini">Para ti</span>
+          <span class="sobre__carta-corazon" aria-hidden="true">♥</span>
+        </span>
+        <span class="sobre__frente"></span>
+        <span class="sobre__solapa"></span>
+        <span class="sobre__sello" aria-hidden="true">♥</span>
+      </button>
+      <p class="sobre__texto">Tienes una carta 💌<small>toca el sobre para abrirla</small></p>
+    </div>
+
+    <div class="carta" id="carta">
+      <p class="carta__para" id="cartaPara">Para ti</p>
+      <div class="carta__corazon" id="cartaCorazon">
+        <div class="carta__marco"><img id="cartaFoto" alt="Nosotros 💛"></div>
+      </div>
+      <p class="carta__msj" id="cartaMensaje"></p>
+      <p class="carta__fechas" id="cartaFechas"></p>
+      <button class="sobre__entrar" id="entrar" type="button">Ver nuestro verano ☀️</button>
+    </div>
+  </div>
+
+  <!-- 🎵 Música de fondo -->
+  <aside class="radio" id="radio" aria-label="Música de fondo">
+    <div class="radio__video"><div id="radioVideo"></div></div>
+    <div class="radio__info">
+      <span class="radio__etiqueta">sonando de fondo</span>
+      <span class="radio__titulo" id="radioTitulo"></span>
+      <span class="radio__artista" id="radioArtista"></span>
+      <span class="radio__pista">👈 toca el video para que suene</span>
+    </div>
+    <div class="radio__botones">
+      <button class="radio__boton" id="radioBoton" type="button" aria-label="Reproducir">▶</button>
+      <button class="radio__ocultar" id="radioOcultar" type="button" aria-label="Ocultar la música">✕</button>
+    </div>
+  </aside>
+  <button class="radio-mini" id="radioMini" type="button" hidden>🎵 <span id="radioMiniTexto"></span></button>
+
+  <div class="cielo" id="cielo" aria-hidden="true"></div>
+
+  <header class="portada">
+    <div class="sol" aria-hidden="true"></div>
+    <p class="portada__para" id="para">Para mi amor 💛</p>
+    <h1>Calendario de Verano</h1>
+    <p class="portada__sub" id="subtitulo"></p>
+    <button class="portada__musica" id="heroMusica" type="button"><span class="portada__nota" aria-hidden="true">♫</span> <span id="heroMusicaTexto"></span></button>
+    <div class="cuenta" id="cuenta" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <nav class="meses" role="tablist" aria-label="Meses">
+      <button class="mes activo" type="button" role="tab" aria-selected="true" aria-controls="panel-diciembre" data-mes="diciembre">Diciembre ☀️</button>
+      <button class="mes mes--pronto" type="button" role="tab" aria-selected="false" aria-controls="panel-enero" data-mes="enero">Enero 🔒</button>
+    </nav>
+
+    <!-- ☀️ Diciembre -->
+    <section class="panel" id="panel-diciembre" role="tabpanel" aria-label="Diciembre">
+      <div class="hoja">
+        <div class="hoja__cabecera">
+          <h2 class="hoja__mes">Diciembre <span id="anioMes"></span></h2>
+          <p class="hoja__ayuda">👆 Toca un día para ver el panorama</p>
+        </div>
+        <div class="dias-semana" aria-hidden="true">
+          <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span class="finde">Sáb</span><span class="finde">Dom</span>
+        </div>
+        <div class="calendario" id="calendario"></div>
+      </div>
+    </section>
+
+    <!-- 🔒 Enero -->
+    <section class="panel" id="panel-enero" role="tabpanel" aria-label="Enero" hidden>
+      <div class="hoja pronto">
+        <p class="pronto__candado" aria-hidden="true">🔒</p>
+        <h2 class="hoja__mes">Enero</h2>
+        <p class="pronto__texto">muy pronto<span class="puntos"><span>.</span><span>.</span><span>.</span></span></p>
+        <p class="pronto__sub">Todavía estoy preparando los panoramas de enero.<br>Aguanta la curiosidad 🤭</p>
+        <div class="pronto__cartas" aria-hidden="true">
+          <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎶 Canciones -->
+    <section class="musica" aria-labelledby="tituloMusica">
+      <h2 id="tituloMusica">La banda sonora de nuestro verano 🎶</h2>
+      <p class="musica__sub">Estas son las canciones que van a sonar este verano. Toca una para escucharla 🎧<br>Las demás… todavía son misterio 🤫</p>
+      <div id="spotify"></div>
+      <ol class="canciones" id="canciones"></ol>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p id="firma"></p>
+  </footer>
+
+  <!-- 📸 Ventana del panorama -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__fondo" data-cerrar></div>
+    <article class="modal__tarjeta" id="tarjeta" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <button class="modal__cerrar" id="cerrar" type="button" data-cerrar aria-label="Cerrar">✕</button>
+      <div class="polaroid">
+        <div class="polaroid__foto escena" id="modalFoto"></div>
+        <p class="polaroid__pie" id="modalPie"></p>
+      </div>
+      <div class="modal__info">
+        <p class="modal__fecha" id="modalFecha"></p>
+        <h3 class="modal__titulo" id="modalTitulo"></h3>
+        <p class="modal__detalle" id="modalDetalle"></p>
+        <div class="ticket" id="modalEntradas" hidden></div>
+        <p class="modal__cancion" id="modalCancion"></p>
+      </div>
+      <div class="modal__nav">
+        <button type="button" id="anterior">‹ día anterior</button>
+        <span class="modal__contador" id="modalContador"></span>
+        <button type="button" id="siguiente">día siguiente ›</button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    document.write('<script src="contenido.js?v=' + VERSION + '"><\/script>');
+    document.write('<script src="app.js?v=' + VERSION + '"><\/script>');
+    document.write('<script src="candado.js?v=' + VERSION + '"><\/script>');
+  </script>
+</body>
+</html>
