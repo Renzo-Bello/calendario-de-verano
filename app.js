@@ -86,7 +86,7 @@ window.iniciarCalendario = (datos) => {
     } else if (HOY <= fin) {
       pre = "Hoy es el día";
       num = diasEntre(inicio, HOY) + 1;
-      txt = "de nuestro verano ☀️";
+      txt = "de nuestro verano";
     } else {
       pre = "Diciembre ya fue nuestro";
       num = "❤️";
@@ -147,7 +147,7 @@ window.iniciarCalendario = (datos) => {
 
       if (esHoy) boton.append(crear("span", "dia__etiqueta", "¡hoy!"));
       else if (f < HOY) boton.append(crear("span", "dia__sello", "♥ vivido"));
-      else if (info.especial) boton.append(crear("span", "dia__etiqueta", info.etiqueta || "✨ especial"));
+      else if (info.especial) boton.append(crear("span", "dia__etiqueta", info.etiqueta || "especial"));
 
       boton.addEventListener("click", () => abrirModal(i, boton));
       cal.append(boton);
@@ -216,7 +216,7 @@ window.iniciarCalendario = (datos) => {
         crear("span", "ticket__palabra", cantidad === 1 ? "entrada" : "entradas")
       );
       const cuerpo = crear("span", "ticket__cuerpo");
-      cuerpo.append(crear("span", "ticket__etiqueta", "🎟️ entradas para"));
+      cuerpo.append(crear("span", "ticket__etiqueta", "entradas para"));
       if (e.pelicula) cuerpo.append(crear("span", "ticket__pelicula", e.pelicula));
       if (e.lugar) cuerpo.append(crear("span", "ticket__lugar", e.lugar));
       ticket.append(talon, cuerpo);
@@ -226,7 +226,7 @@ window.iniciarCalendario = (datos) => {
     const cancion = $("#modalCancion");
     cancion.replaceChildren();
     if (info.cancion) {
-      cancion.append(crear("span", "modal__cancion-etiqueta", "🎵 Sonará ese día"));
+      cancion.append(crear("span", "modal__cancion-etiqueta", "♫ Sonará ese día"));
       if (info.cancion.includes("·")) {
         const enlace = crear("a", null, info.cancion);
         enlace.href = buscarEnSpotify(info.cancion);
@@ -341,7 +341,7 @@ window.iniciarCalendario = (datos) => {
         const texto = crear("span", "cancion__texto");
         texto.append(
           crear("span", "cancion__titulo", "Canción misteriosa"),
-          crear("span", "cancion__artista", "se revela pronto 🤫")
+          crear("span", "cancion__artista", "se revela pronto")
         );
         const candado = crear("span", "cancion__play", "🔒");
         candado.setAttribute("aria-hidden", "true");

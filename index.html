@@ -23,10 +23,10 @@
     <form class="candado__caja" id="candadoForm" autocomplete="off">
       <div class="candado__icono" aria-hidden="true">🔒</div>
       <p class="candado__titulo">Calendario de Verano</p>
-      <p class="candado__texto">Este calendario es solo para una persona 💛<br>Escribe la clave para entrar</p>
+      <p class="candado__texto">Este calendario es solo para una persona<br>Escribe la clave para entrar</p>
       <label class="oculto-visual" for="candadoClave">Clave</label>
       <input class="candado__input" id="candadoClave" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="la clave secreta" required>
-      <button class="candado__boton" id="candadoBoton" type="submit">Abrir ✨</button>
+      <button class="candado__boton" id="candadoBoton" type="submit">Abrir</button>
       <p class="candado__error" id="candadoError" aria-live="polite"></p>
     </form>
   </div>
@@ -44,17 +44,17 @@
         <span class="sobre__solapa"></span>
         <span class="sobre__sello" aria-hidden="true">♥</span>
       </button>
-      <p class="sobre__texto">Tienes una carta 💌<small>toca el sobre para abrirla</small></p>
+      <p class="sobre__texto">Tienes una carta<small>toca el sobre para abrirla</small></p>
     </div>
 
     <div class="carta" id="carta">
       <p class="carta__para" id="cartaPara">Para ti</p>
       <div class="carta__corazon" id="cartaCorazon">
-        <div class="carta__marco"><img id="cartaFoto" alt="Nosotros 💛"></div>
+        <div class="carta__marco"><img id="cartaFoto" alt="Nosotros"></div>
       </div>
       <p class="carta__msj" id="cartaMensaje"></p>
       <p class="carta__fechas" id="cartaFechas"></p>
-      <button class="sobre__entrar" id="entrar" type="button">Ver nuestro verano ☀️</button>
+      <button class="sobre__entrar" id="entrar" type="button">Ver nuestro verano</button>
     </div>
   </div>
 
@@ -65,14 +65,14 @@
       <span class="radio__etiqueta">sonando de fondo</span>
       <span class="radio__titulo" id="radioTitulo"></span>
       <span class="radio__artista" id="radioArtista"></span>
-      <span class="radio__pista">👈 toca el video para que suene</span>
+      <span class="radio__pista">toca el video para que suene</span>
     </div>
     <div class="radio__botones">
       <button class="radio__boton" id="radioBoton" type="button" aria-label="Reproducir">▶</button>
       <button class="radio__ocultar" id="radioOcultar" type="button" aria-label="Ocultar la música">✕</button>
     </div>
   </aside>
-  <button class="radio-mini" id="radioMini" type="button" hidden>🎵 <span id="radioMiniTexto"></span></button>
+  <button class="radio-mini" id="radioMini" type="button" hidden>♫ <span id="radioMiniTexto"></span></button>
 
   <div class="cielo" id="cielo" aria-hidden="true"></div>
 
@@ -87,7 +87,7 @@
 
   <main>
     <nav class="meses" role="tablist" aria-label="Meses">
-      <button class="mes activo" type="button" role="tab" aria-selected="true" aria-controls="panel-diciembre" data-mes="diciembre">Diciembre ☀️</button>
+      <button class="mes activo" type="button" role="tab" aria-selected="true" aria-controls="panel-diciembre" data-mes="diciembre">Diciembre</button>
       <button class="mes mes--pronto" type="button" role="tab" aria-selected="false" aria-controls="panel-enero" data-mes="enero">Enero 🔒</button>
     </nav>
 
@@ -96,7 +96,7 @@
       <div class="hoja">
         <div class="hoja__cabecera">
           <h2 class="hoja__mes">Diciembre <span id="anioMes"></span></h2>
-          <p class="hoja__ayuda">👆 Toca un día para ver el panorama</p>
+          <p class="hoja__ayuda">Toca un día para ver el panorama</p>
         </div>
         <div class="dias-semana" aria-hidden="true">
           <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span class="finde">Sáb</span><span class="finde">Dom</span>
@@ -111,7 +111,7 @@
         <p class="pronto__candado" aria-hidden="true">🔒</p>
         <h2 class="hoja__mes">Enero</h2>
         <p class="pronto__texto">muy pronto<span class="puntos"><span>.</span><span>.</span><span>.</span></span></p>
-        <p class="pronto__sub">Todavía estoy preparando los panoramas de enero.<br>Aguanta la curiosidad 🤭</p>
+        <p class="pronto__sub">Todavía estoy preparando los panoramas de enero.<br>Aguanta la curiosidad</p>
         <div class="pronto__cartas" aria-hidden="true">
           <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
         </div>
@@ -120,8 +120,8 @@
 
     <!-- 🎶 Canciones -->
     <section class="musica" aria-labelledby="tituloMusica">
-      <h2 id="tituloMusica">La banda sonora de nuestro verano 🎶</h2>
-      <p class="musica__sub">Estas son las canciones que van a sonar este verano. Toca una para escucharla 🎧<br>Las demás… todavía son misterio 🤫</p>
+      <h2 id="tituloMusica">La banda sonora de nuestro verano</h2>
+      <p class="musica__sub">Estas son las canciones que van a sonar este verano. Toca una para escucharla.<br>Las demás… todavía son misterio</p>
       <div id="spotify"></div>
       <ol class="canciones" id="canciones"></ol>
     </section>

@@ -59,7 +59,7 @@
   async function iniciar() {
     const c = window.CONTENIDO;
     if (!c || !window.crypto || !crypto.subtle) {
-      error.textContent = "Este navegador no puede abrir el calendario 😢 Prueba con Chrome o Safari.";
+      error.textContent = "Este navegador no puede abrir el calendario. Prueba con Chrome o Safari.";
       boton.disabled = true;
       return;
     }
@@ -83,13 +83,13 @@
         } catch (_) { /* si no se puede recordar, igual entra */ }
         entrar(datos);
       } catch (err) {
-        error.textContent = "Esa no es la clave 🙈";
+        error.textContent = "Esa no es la clave";
         form.classList.remove("temblar");
         void form.offsetWidth;
         form.classList.add("temblar");
         input.select();
         boton.disabled = false;
-        boton.textContent = "Abrir ✨";
+        boton.textContent = "Abrir";
       }
     });
   }
