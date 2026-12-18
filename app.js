@@ -218,7 +218,8 @@ window.iniciarCalendario = (datos) => {
       const cuerpo = crear("span", "ticket__cuerpo");
       cuerpo.append(crear("span", "ticket__etiqueta", "entradas para"));
       if (e.pelicula) cuerpo.append(crear("span", "ticket__pelicula", e.pelicula));
-      if (e.lugar) cuerpo.append(crear("span", "ticket__lugar", e.lugar));
+      const donde = [e.lugar, e.hora && `${e.hora} hrs`].filter(Boolean).join(" · ");
+      if (donde) cuerpo.append(crear("span", "ticket__lugar", donde));
       ticket.append(talon, cuerpo);
     }
     ticket.hidden = !info.entradas;
