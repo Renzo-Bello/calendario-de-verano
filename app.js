@@ -457,6 +457,7 @@ window.iniciarCalendario = (datos) => {
     let revision = null;
     let actualId = conf.youtube; // la canción que debería sonar
     let cargadoId = conf.youtube; // la que tiene cargada el reproductor
+    let esperandoCue = false;
 
     function actualizar() {
       radio.classList.toggle("sonando", sonando);
@@ -477,14 +478,21 @@ window.iniciarCalendario = (datos) => {
       if (!listo) { pendiente = true; return; }
       pendiente = false;
       if (cargadoId !== actualId) {
+        // Otra canción: se prepara (cue) y suena apenas esté lista.
+        // (loadVideoById no arranca en algunos sitios después de haber sonado otra)
         cargadoId = actualId;
-        player.loadVideoById(actualId); // carga y empieza a sonar
+        esperandoCue = true;
+        player.cueVideoById(actualId);
       } else {
         player.playVideo();
       }
-      // Algunos celulares no dejan que suene solo: entonces pedimos tocar el video.
+      revisar();
+    }
+
+    // Algunos celulares no dejan que suene solo: entonces pedimos tocar el video.
+    function revisar() {
       clearTimeout(revision);
-      revision = setTimeout(() => { if (!sonando) radio.classList.add("toca"); }, 2500);
+      revision = setTimeout(() => { if (!sonando) radio.classList.add("toca"); }, 3000);
     }
 
     function pausar() {
@@ -513,6 +521,12 @@ window.iniciarCalendario = (datos) => {
             if (pendiente) tocar();
           },
           onStateChange: (e) => {
+            if (e.data === YT.PlayerState.CUED && esperandoCue) { // la canción nueva está lista
+              esperandoCue = false;
+              player.playVideo();
+              revisar();
+              return;
+            }
             if (e.data === YT.PlayerState.ENDED) { // vuelve a empezar
               player.seekTo(0);
               player.playVideo();
