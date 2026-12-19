@@ -863,6 +863,20 @@ main {
   transform: rotate(-12deg);
 }
 
+/* Días en incógnito: tarjeta oscura, sin pistas */
+.dia--incognito {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 10px, transparent 10px 20px),
+    linear-gradient(160deg, #3a3546 0%, #24212d 100%);
+  color: #f4effa;
+}
+.dia--incognito .dia__semana,
+.dia--incognito .dia__ver { color: #b9b0cc; }
+.dia--incognito:hover .dia__ver { color: #fff; }
+.dia--incognito .dia__sello { border-color: #b9b0cc; color: #b9b0cc; }
+.dia--incognito .dia__emoji,
+.escena--incognito .escena__emoji { filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.6)); }
+
 .dia--hoy {
   outline: 3px solid var(--coral);
   outline-offset: 3px;
@@ -1003,6 +1017,12 @@ main {
     radial-gradient(circle, #ff7f6e 0 4px, transparent 5px) 10px 14px / 60px 60px,
     radial-gradient(circle, #4fb3bf 0 4px, transparent 5px) 40px 44px / 60px 60px,
     radial-gradient(circle, #fff 0 3px, transparent 4px) 26px 6px / 60px 60px;
+}
+
+.escena--incognito {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 14px, transparent 14px 28px),
+    radial-gradient(circle at 50% 45%, #50476a 0, #262230 72%);
 }
 
 .escena--noche { background: linear-gradient(180deg, #16213e 0%, #2b3f7a 70%, #4b4f8f 100%); }

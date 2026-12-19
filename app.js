@@ -23,6 +23,7 @@ window.iniciarCalendario = (datos) => {
     noche: "#3d5a99",
     fiesta: "#b14fcb",
     cine: "#c0303f",
+    incognito: "#6b6280",
   };
   const TONOS = ["#e8604f", "#d97f12", "#2b93b3", "#d45f86", "#8a68cf", "#4a9a5a"];
 
@@ -130,6 +131,7 @@ window.iniciarCalendario = (datos) => {
       boton.style.setProperty("--i", orden++);
       boton.setAttribute("aria-label", `${NOMBRES_DIA[f.getDay()]} ${d}: ${info.titulo}. Ver panorama`);
       if (info.especial) boton.classList.add("dia--especial");
+      if (info.incognito) boton.classList.add("dia--incognito");
       if (f < HOY) boton.classList.add("dia--pasado");
       if (esHoy) boton.classList.add("dia--hoy");
 
