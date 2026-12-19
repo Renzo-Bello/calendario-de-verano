@@ -178,6 +178,23 @@ window.iniciarCalendario = (datos) => {
   let ultimoFoco = null;
   let turnoFoto = 0;
 
+  // La canción de la lista que corresponde a un día ("Título · Artista"), si tiene video
+  function cancionDe(texto) {
+    if (!texto) return null;
+    return CANCIONES.find((c) => !c.misterio && c.youtube && texto === `${c.titulo} · ${c.artista}`) || null;
+  }
+
+  // Un enlace que hace sonar la canción en la radio (y, si algo falla, abre YouTube)
+  function enlaceQueSuena(c, texto, clase = null) {
+    const enlace = crear("a", clase, texto);
+    enlace.href = `https://www.youtube.com/watch?v=${c.youtube}`;
+    enlace.addEventListener("click", (e) => {
+      e.preventDefault();
+      radio.cambiar(c);
+    });
+    return enlace;
+  }
+
   function abrirModal(i, origen) {
     ultimoFoco = origen || document.activeElement;
     modal.hidden = false;
@@ -228,9 +245,14 @@ window.iniciarCalendario = (datos) => {
 
     const cancion = $("#modalCancion");
     cancion.replaceChildren();
+    const delDia = cancionDe(info.cancion);
     if (info.cancion) {
       cancion.append(crear("span", "modal__cancion-etiqueta", "♫ Sonará ese día"));
-      if (info.cancion.includes("·")) {
+      if (delDia) {
+        // Al abrir el día suena su canción en la radio de la página
+        cancion.append(enlaceQueSuena(delDia, info.cancion));
+        radio.cambiar(delDia);
+      } else if (info.cancion.includes("·")) {
         const enlace = crear("a", null, info.cancion);
         enlace.href = buscarEnSpotify(info.cancion);
         enlace.target = "_blank";
@@ -354,12 +376,18 @@ window.iniciarCalendario = (datos) => {
         return;
       }
 
-      const enlace = crear("a", "cancion");
-      enlace.href = buscarEnSpotify(`${c.titulo} ${c.artista}`);
-      enlace.target = "_blank";
-      enlace.rel = "noopener";
+      let enlace;
+      if (c.youtube) {
+        enlace = enlaceQueSuena(c, null, "cancion");
+        enlace.setAttribute("aria-label", `${c.titulo} de ${c.artista}. Escuchar`);
+      } else {
+        enlace = crear("a", "cancion");
+        enlace.href = buscarEnSpotify(`${c.titulo} ${c.artista}`);
+        enlace.target = "_blank";
+        enlace.rel = "noopener";
+        enlace.setAttribute("aria-label", `${c.titulo} de ${c.artista}. Escuchar en Spotify`);
+      }
       enlace.style.setProperty("--tono", TONOS[i % TONOS.length]);
-      enlace.setAttribute("aria-label", `${c.titulo} de ${c.artista}. Escuchar en Spotify`);
 
       const portada = crear("span", "cancion__portada");
       portada.setAttribute("aria-hidden", "true");
@@ -404,7 +432,7 @@ window.iniciarCalendario = (datos) => {
     const radio = $("#radio");
     const mini = $("#radioMini");
     const hero = $("#heroMusica");
-    const nada = { tocar() {}, mostrar() {}, sonando: () => false };
+    const nada = { tocar() {}, mostrar() {}, cambiar() {}, sonando: () => false };
 
     if (!conf || !conf.youtube) {
       radio.remove();
@@ -413,11 +441,13 @@ window.iniciarCalendario = (datos) => {
       return nada;
     }
 
-    const nombre = `${conf.titulo} · ${conf.artista}`;
-    $("#radioTitulo").textContent = conf.titulo;
-    $("#radioArtista").textContent = conf.artista;
-    $("#radioMiniTexto").textContent = conf.titulo;
-    $("#heroMusicaTexto").textContent = nombre;
+    function ponerNombre(titulo, artista) {
+      $("#radioTitulo").textContent = titulo;
+      $("#radioArtista").textContent = artista;
+      $("#radioMiniTexto").textContent = titulo;
+      $("#heroMusicaTexto").textContent = `${titulo} · ${artista}`;
+    }
+    ponerNombre(conf.titulo, conf.artista);
 
     const boton = $("#radioBoton");
     let player = null;
@@ -425,6 +455,8 @@ window.iniciarCalendario = (datos) => {
     let pendiente = false;
     let sonando = false;
     let revision = null;
+    let actualId = conf.youtube; // la canción que debería sonar
+    let cargadoId = conf.youtube; // la que tiene cargada el reproductor
 
     function actualizar() {
       radio.classList.toggle("sonando", sonando);
@@ -444,7 +476,12 @@ window.iniciarCalendario = (datos) => {
       mostrar();
       if (!listo) { pendiente = true; return; }
       pendiente = false;
-      player.playVideo();
+      if (cargadoId !== actualId) {
+        cargadoId = actualId;
+        player.loadVideoById(actualId); // carga y empieza a sonar
+      } else {
+        player.playVideo();
+      }
       // Algunos celulares no dejan que suene solo: entonces pedimos tocar el video.
       clearTimeout(revision);
       revision = setTimeout(() => { if (!sonando) radio.classList.add("toca"); }, 2500);
@@ -452,6 +489,15 @@ window.iniciarCalendario = (datos) => {
 
     function pausar() {
       if (listo) player.pauseVideo();
+    }
+
+    // Cambia a otra canción ({ titulo, artista, youtube }) y la hace sonar
+    function cambiar(c) {
+      if (!c || !c.youtube) return;
+      ponerNombre(c.titulo, c.artista);
+      actualId = c.youtube;
+      if (cargadoId === actualId && sonando) { mostrar(); return; } // ya está sonando
+      tocar();
     }
 
     window.onYouTubeIframeAPIReady = () => {
@@ -491,7 +537,7 @@ window.iniciarCalendario = (datos) => {
       mini.hidden = false;
     });
 
-    return { tocar, mostrar, sonando: () => sonando };
+    return { tocar, mostrar, cambiar, sonando: () => sonando };
   }
 
   /* ---------------- Sobre de bienvenida ---------------- */
@@ -528,9 +574,10 @@ window.iniciarCalendario = (datos) => {
     }
   }
 
+  const radio = crearRadio(); // antes que todo: los días y las canciones la usan
   renderCuenta();
   renderCalendario();
   renderCanciones();
   renderCielo();
-  iniciarSobre(crearRadio());
+  iniciarSobre(radio);
 };
